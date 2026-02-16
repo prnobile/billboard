@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billboard Table Browser</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%; height: 100%;
+        background: var(--color-background-primary, #0f172a);
+        color: var(--color-text-primary, #e2e8f0);
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+      }
+      #app { padding: 8px; }
+      #loading { padding: 16px; opacity: 0.6; }
+      .table-card {
+        border: 1px solid var(--color-border, #334155);
+        border-radius: 6px;
+        margin-bottom: 8px;
+        overflow: hidden;
+      }
+      .table-header {
+        display: flex;
+        align-items: center;
+        padding: 8px 10px;
+        background: var(--color-background-secondary, #1e293b);
+        cursor: pointer;
+        gap: 8px;
+      }
+      .table-name { font-weight: 600; flex: 1; }
+      .table-meta { opacity: 0.6; font-size: 11px; }
+      .table-columns {
+        padding: 8px 10px;
+        display: none;
+      }
+      .table-columns.open { display: block; }
+      .col-row {
+        display: flex;
+        gap: 8px;
+        padding: 2px 0;
+        font-size: 12px;
+      }
+      .col-name { font-family: monospace; flex: 1; }
+      .col-type { opacity: 0.5; font-size: 11px; }
+      #filter {
+        width: 100%;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        border: 1px solid var(--color-border, #334155);
+        background: var(--color-background-secondary, #1e293b);
+        color: inherit;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <input id="filter" type="text" placeholder="Filter tables…" />
+      <div id="loading">Waiting for table data…</div>
+      <div id="tables"></div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

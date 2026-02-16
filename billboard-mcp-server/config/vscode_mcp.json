@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "billboard": {
+      "command": "node",
+      "args": ["./billboard-mcp-server/dist/server.js"],
+      "env": {
+        "BILLBOARD_SERVER_URL": "http://localhost:11824"
+      }
+    }
+  }
+}

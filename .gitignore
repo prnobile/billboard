@@ -1,0 +1,20 @@
+.DS_Store
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Billboard runtime
+server.log
+server.pid
+*.duckdb
+
+# Project-internal docs and config (not for public repo)
+.beads/
+SPECS/
+AGENTS.md
+PROMPT-*.md
+billboard-skill/skills/run/config.json
+billboard-skill/skills/run/.billboard/

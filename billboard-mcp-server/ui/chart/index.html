@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billboard Chart</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        background: var(--color-background-primary, #0f172a);
+        color: var(--color-text-primary, #e2e8f0);
+        font-family: system-ui, sans-serif;
+      }
+      #app {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      #loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        opacity: 0.6;
+        font-size: 14px;
+      }
+      #chart-container {
+        flex: 1;
+        display: none;
+        padding: 8px;
+      }
+      #toolbar {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-top: 1px solid var(--color-border, #334155);
+        font-size: 12px;
+      }
+      #chart-title {
+        flex: 1;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .toolbar-btn {
+        padding: 3px 8px;
+        border-radius: 4px;
+        border: 1px solid var(--color-border, #334155);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .toolbar-btn:hover {
+        background: var(--color-background-secondary, #1e293b);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="chart-container"></div>
+      <div id="toolbar">
+        <span id="chart-title"></span>
+        <button class="toolbar-btn" id="btn-refresh">↻ Refresh</button>
+      </div>
+      <div id="loading">Waiting for chart data…</div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

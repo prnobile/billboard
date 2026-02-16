@@ -1,0 +1,35 @@
+{
+  "name": "billboard-marketplace",
+  "owner": {
+    "name": "Paul Nobile"
+  },
+  "metadata": {
+    "description": "Marketplace to host the billboard plugin",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "billboard",
+      "version": "1.0.0",
+      "description": "Create a local duckdb database and visualize the data in a browser or in your terminal.",
+      "author": {
+        "name": "Paul Nobile"
+      },
+      "source": "./billboard-skill",
+      "homepage": "https://github.com/prnobile/billboard",
+      "repository": "https://github.com/prnobile/billboard",
+      "license": "MIT",
+      "keywords": [
+        "visualization",
+        "charts",
+        "data-analysis",
+        "duckdb",
+        "terminal",
+        "browser",
+        "sql"
+      ],
+      "category": "data-visualization",
+      "tags": ["visualization", "analytics", "charts", "graphs", "data"]
+    }
+  ]
+}

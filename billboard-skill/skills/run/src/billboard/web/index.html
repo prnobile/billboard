@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Billboard</title>
+
+    <!-- Perspective.js CSS - DISABLED
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@finos/perspective-viewer@3.2.0/dist/css/themes.css">
+    -->
+
+    <!-- Highlight.js CSS for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <h1>The Billboard</h1>
+        <div class="status-badge">
+            <span id="status-indicator" class="status-disconnected">●</span>
+            <span id="status-text">Connecting...</span>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Collapsible Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+            <div id="sidebar-content" class="sidebar-content">
+                <div class="tables-header">
+                    <h3>Tables</h3>
+                    <button id="refresh-tables-btn" class="refresh-icon-btn" aria-label="Refresh tables">↻</button>
+                </div>
+                <div id="tables-list">
+                    <p>No tables loaded yet</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Visualization Area -->
+        <main class="viz-main">
+            <div id="viz-feed">
+                <p class="placeholder">Visualizations will appear here when sent from Claude</p>
+                <!-- Sentinel element for infinite scroll - must be visible for IntersectionObserver -->
+                <div id="scroll-sentinel"></div>
+                <div id="loading-indicator" class="hidden">
+                    Loading more visualizations...
+                </div>
+                <div id="feed-end" class="hidden">
+                    No more visualizations
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Socket.IO Client - Load synchronously (NO defer) so it's ready for deferred scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"
+            crossorigin="anonymous"
+            onload="console.log('✓ Socket.IO CDN loaded:', typeof io)"
+            onerror="console.error('❌ CRITICAL: Failed to load Socket.IO from CDN')"></script>
+
+    <!-- D3.js - Required for charts -->
+    <script defer src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Vega-Lite - Required for standard charts with built-in interactions -->
+    <script defer src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+    <!-- Highlight.js - Required for SQL syntax highlighting -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+
+    <!-- Perspective.js - DISABLED (kept for future use)
+    <script type="module">
+        import perspective from "https://cdn.jsdelivr.net/npm/@finos/perspective@3.2.0/dist/cdn/perspective.js";
+        import "https://cdn.jsdelivr.net/npm/@finos/perspective-viewer@3.2.0/dist/cdn/perspective-viewer.js";
+        import "https://cdn.jsdelivr.net/npm/@finos/perspective-viewer-datagrid@3.2.0/dist/cdn/perspective-viewer-datagrid.js";
+
+        // Make perspective available globally
+        window.perspective = perspective;
+        console.log('✓ Perspective.js loaded:', typeof perspective);
+    </script>
+    -->
+
+    <!-- Custom JavaScript - defer ensures DOM is ready and maintains order -->
+    <script defer src="/static/js/d3-utils.js"></script>
+    <script defer src="/static/js/d3-templates.js"></script>
+    <script defer src="/static/js/vega-adapter.js"></script>
+    <!-- <script defer src="/static/js/perspective-renderer.js"></script> DISABLED -->
+    <script defer src="/static/js/a2ui-renderer.js"></script>
+    <script defer src="/static/js/socket-client.js"></script>
+</body>
+</html>
